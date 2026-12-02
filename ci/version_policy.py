@@ -191,12 +191,18 @@ def check_pull_request(base: str, head: str) -> None:
     print(f"Version check passed: {change}.")
 
 
-def check_publish(pyproject: Path | None = None) -> None:
-    """Enforce the next-release rule for the commit being published."""
+def check_publish(old_rev: str, pyproject: Path | None = None) -> None:
+    """Enforce the next-release rule for the commit being published.
+
+    Args:
+        old_rev: Commit that main pointed at before the push.
+        pyproject: Working-tree ``pyproject.toml``. Defaults to
+            the current directory.
+    """
     path = pyproject or Path("pyproject.toml")
     new_version = read_version(path.read_text(encoding="utf-8"))
     previous = subprocess.run(
-        ["git", "show", "HEAD^:pyproject.toml"],
+        ["git", "show", f"{old_rev}:pyproject.toml"],
         check=False,
         capture_output=True,
         text=True,
@@ -224,13 +230,22 @@ def main(argv: list[str] | None = None) -> int:
 
     pull_request = subparsers.add_parser(
         "pr",
-        help="Check a pull request head against its base commit.",
+        help="Check a merge result against its base commit.",
     )
     pull_request.add_argument("--base", required=True, help="Base commit.")
-    pull_request.add_argument("--head", required=True, help="Head commit.")
-    subparsers.add_parser(
+    pull_request.add_argument(
+        "--head",
+        required=True,
+        help="Merge commit that would land on the base branch.",
+    )
+    publish = subparsers.add_parser(
         "publish",
-        help="Check HEAD against HEAD^ before publishing.",
+        help="Check the push against the previous main commit.",
+    )
+    publish.add_argument(
+        "--old",
+        required=True,
+        help="Commit main pointed at before this push.",
     )
 
     args = parser.parse_args(argv)
@@ -238,7 +253,7 @@ def main(argv: list[str] | None = None) -> int:
         if args.command == "pr":
             check_pull_request(args.base, args.head)
         else:
-            check_publish()
+            check_publish(args.old)
     except VersionPolicyError as exc:
         print(f"::error::{exc}", file=sys.stderr)
         return 1

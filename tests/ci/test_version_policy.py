@@ -1,9 +1,13 @@
 """Tests for the toolkit version policy."""
 
+import subprocess
+from pathlib import Path
+
 import pytest
 
 from ci.version_policy import (
     VersionPolicyError,
+    check_publish,
     evaluate_publish,
     evaluate_pull_request,
     is_adjacent_upgrade,
@@ -160,3 +164,49 @@ class TestReadVersion:
         text = '[project]\nname = "ThreeWToolkit"\n'
         with pytest.raises(VersionPolicyError, match="version = "):
             read_version(text)
+
+
+def _git(repo: Path, *args: str) -> str:
+    result = subprocess.run(
+        [
+            "git",
+            "-c",
+            "user.email=test@example.com",
+            "-c",
+            "user.name=Test",
+            *args,
+        ],
+        cwd=repo,
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+    return result.stdout.strip()
+
+
+class TestCheckPublish:
+    """The publish command compares against the given old commit."""
+
+    def test_uses_old_commit_when_parent_has_the_same_version(
+        self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        """The given commit is the previous release."""
+        repo = tmp_path / "repo"
+        repo.mkdir()
+        _git(repo, "init")
+        pyproject = repo / "pyproject.toml"
+        pyproject.write_text('version = "1.0.0"\n', encoding="utf-8")
+        _git(repo, "add", "pyproject.toml")
+        _git(repo, "commit", "-m", "base")
+        previous_main = _git(repo, "rev-parse", "HEAD")
+
+        pyproject.write_text('version = "1.0.1"\n', encoding="utf-8")
+        _git(repo, "add", "pyproject.toml")
+        _git(repo, "commit", "-m", "bump")
+
+        pyproject.write_text('version = "1.0.1"\n\n', encoding="utf-8")
+        _git(repo, "add", "pyproject.toml")
+        _git(repo, "commit", "-m", "follow-up")
+
+        monkeypatch.chdir(repo)
+        check_publish(previous_main)

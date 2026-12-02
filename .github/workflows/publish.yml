@@ -20,12 +20,15 @@ jobs:
      - name: Check out main branch
        uses: actions/checkout@v6
        with:
-         fetch-depth: 2
+         fetch-depth: 1
+
+     - name: Fetch previous main commit
+       run: git fetch --depth=1 origin ${{ github.event.before }}
 
      - name: Check if project version changed
        id: version_changed
        run: |
-        OLD_VERSION=$(git show HEAD^:pyproject.toml | sed -n 's/^version = "\(.*\)"/\1/p' | head -n 1 || true)
+        OLD_VERSION=$(git show ${{ github.event.before }}:pyproject.toml | sed -n 's/^version = "\(.*\)"/\1/p' | head -n 1 || true)
         NEW_VERSION=$(sed -n 's/^version = "\(.*\)"/\1/p' pyproject.toml | head -n 1)
 
         echo "Old version: $OLD_VERSION"
@@ -46,7 +49,7 @@ jobs:
 
      - name: Check version bump is the next release
        if: steps.version_changed.outputs.changed == 'true'
-       run: python3 ci/version_policy.py publish
+       run: python3 ci/version_policy.py publish --old ${{ github.event.before }}
 
      - name: Validate package version
        if: steps.version_changed.outputs.changed == 'true'
