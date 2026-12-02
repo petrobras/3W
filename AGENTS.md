@@ -41,7 +41,8 @@ The toolkit submodules and what each one holds are described in
 ## Setup and commands
 
 Python >= 3.10. Dependencies are managed with [uv](https://docs.astral.sh/uv/)
-and pinned in `uv.lock`.
+and pinned in `uv.lock`, which only CI generates and commits (see
+"Dependencies, versioning and contributions").
 
 ```bash
 uv sync --locked --extra dev        # dev environment (.venv)
@@ -121,8 +122,17 @@ compression) are described in
 
 ## Dependencies, versioning and contributions
 
-- After changing dependencies in `pyproject.toml`, run `uv lock` and keep
-  `uv.lock` in sync.
+- **Never commit `uv.lock`.** Pull requests that add, modify or delete it
+  are rejected by the `Check uv.lock is not modified` check. A lock
+  generated on a machine configured with a private package index can leak
+  internal URLs, so only CI produces it: after each merge into `main`,
+  `update-lock.yml` regenerates `uv.lock` from `pyproject.toml`, runs lint
+  and tests with it, and commits it.
+- To change dependencies, edit only `pyproject.toml`. CI resolves a
+  temporary lock from it to run lint and tests on the pull request.
+  Locally, `uv sync --extra dev` (without `--locked`) updates your copy of
+  `uv.lock`; discard that change before committing with
+  `git restore uv.lock`.
 - Versions follow SemVer and are bumped manually by maintainers; see
   [VERSIONING.md](VERSIONING.md). Do not bump versions unless asked.
 - Pull requests target the **`dev`** branch, never `main`. One focused change
