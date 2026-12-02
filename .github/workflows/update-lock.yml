@@ -1,0 +1,99 @@
+name: Update uv.lock
+
+# After every merge into main, regenerates uv.lock from pyproject.toml,
+# runs lint and tests with that lock (tests.yml) and, only if they all
+# pass and the lock changed, commits it to main.
+#
+# The commit is pushed by a GitHub App allowed to bypass the main
+# branch rules. Repository configuration:
+#   - variable LOCK_BOT_APP_ID       the App's ID
+#   - secret   LOCK_BOT_PRIVATE_KEY  the App's private key
+
+on:
+  push:
+    branches:
+      - main
+    # The workflow's own commit only changes uv.lock: do not run again
+    paths-ignore:
+      - uv.lock
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  # Queue runs instead of cancelling: each merge gets its own lock
+  group: update-uv-lock
+  cancel-in-progress: false
+
+jobs:
+  tests:
+    name: Lint and tests
+    # Generates the temporary lock (artifact "uv-lock"), lint and tests
+    uses: ./.github/workflows/tests.yml
+
+  commit-lock:
+    name: Commit uv.lock to main
+    needs: tests
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Create GitHub App token
+        id: app-token
+        uses: actions/create-github-app-token@v2
+        with:
+          app-id: ${{ vars.LOCK_BOT_APP_ID }}
+          private-key: ${{ secrets.LOCK_BOT_PRIVATE_KEY }}
+          permission-contents: write
+
+      - name: Checkout
+        uses: actions/checkout@v6
+        with:
+          token: ${{ steps.app-token.outputs.token }}
+          filter: blob:none
+          sparse-checkout: |
+            /*
+            !**/*.parquet
+          sparse-checkout-cone-mode: false
+
+      - name: Download the tested uv.lock
+        uses: actions/download-artifact@v4
+        with:
+          name: uv-lock
+
+      - name: Check whether uv.lock changed
+        id: diff
+        run: |
+          if [ -z "$(git status --porcelain -- uv.lock)" ]; then
+            echo "uv.lock is already up to date. Nothing to commit."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            git --no-pager diff --stat -- uv.lock
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Commit and push uv.lock
+        if: steps.diff.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          APP_SLUG: ${{ steps.app-token.outputs.app-slug }}
+        run: |
+          # Only push on top of the commit that was tested. If main
+          # moved, the run for the newer commit updates the lock.
+          git fetch --depth=1 origin main
+          if [ "$(git rev-parse FETCH_HEAD)" != "$GITHUB_SHA" ]; then
+            echo "::notice::main moved since this run started;" \
+              "skipping the commit."
+            exit 0
+          fi
+
+          bot_name="${APP_SLUG}[bot]"
+          bot_id=$(gh api "/users/${bot_name}" --jq .id)
+          git config user.name "$bot_name"
+          git config user.email \
+            "${bot_id}+${bot_name}@users.noreply.github.com"
+
+          git add uv.lock
+          git commit -m "chore(deps): update uv.lock [skip ci]"
+          git push origin HEAD:main

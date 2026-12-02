@@ -1,0 +1,55 @@
+name: Check uv.lock
+
+# Rejects pull requests that add, modify, delete or rename uv.lock.
+#
+# Uses pull_request_target so the version of this workflow on the base
+# branch is the one that runs: a pull request cannot weaken the check
+# by editing this file. The PR code is never checked out or executed;
+# the changed files are read from the GitHub API with a read-only token.
+
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened, edited]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  check-lock:
+    name: Check uv.lock is not modified
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Reject pull requests that modify uv.lock
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          BASE_REF: ${{ github.event.pull_request.base.ref }}
+          HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+          HEAD_REF: ${{ github.event.pull_request.head.ref }}
+        run: |
+          # main is only changed through reviewed PRs and the lock bot
+          # (update-lock.yml), so syncing main back into dev may
+          # carry uv.lock. A fork's branch named main is not exempt.
+          if [ "$HEAD_REPO" = "$REPO" ] && [ "$HEAD_REF" = "main" ]; then
+            echo "Pull request from $REPO:main. uv.lock changes allowed."
+            exit 0
+          fi
+
+          # filename, plus previous_filename for renames
+          files=$(gh api --paginate \
+            "repos/$REPO/pulls/$PR_NUMBER/files" \
+            --jq '.[] | .filename, (.previous_filename // empty)')
+
+          if ! grep -qx 'uv.lock' <<< "$files"; then
+            echo "uv.lock is not modified by this pull request."
+            exit 0
+          fi
+
+          echo "::error::This pull request modifies uv.lock." \
+            "Contributors must not commit uv.lock; change only" \
+            "pyproject.toml and revert uv.lock" \
+            "(git checkout origin/$BASE_REF -- uv.lock)."
+          exit 1
