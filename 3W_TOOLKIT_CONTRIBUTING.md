@@ -15,6 +15,7 @@ No matter how you choose to contribute, please be respectful and follow our [cod
 - **Use Pydantic configs** - All new components should support configuration-driven instantiation
 - **Include tests and documentation** - Essential for all contributions
 - **Run quality checks before submitting** - Use `./bin/lint` and ensure `./bin/test` passes
+- **Never commit `uv.lock`** - Change dependencies only in `pyproject.toml`; CI generates the lock (see [Dependencies and `uv.lock`](#dependencies-and-uvlock))
 - **Write clear commit messages** - Follow conventional commits format
 
 ## Table of Contents
@@ -119,6 +120,17 @@ Verify installation:
 
 **Please run both commands locally before opening a Pull Request.**
 The CI pipeline will execute these checks automatically, and your PR will fail if any of them do not pass.
+
+### Dependencies and `uv.lock`
+
+`uv.lock` pins the exact versions of every dependency. It is generated **only by CI**, and contributors must never commit it. A lock generated on a machine configured with a private package index can contain internal URLs, so pull requests that add, modify or delete `uv.lock` are rejected by the `Check uv.lock is not modified` check.
+
+- To install the pinned versions: `uv sync --locked --extra dev`.
+- To add, remove or change a dependency, edit **only** `pyproject.toml`. To try it locally, run `uv sync --extra dev` (without `--locked`). This rewrites your local `uv.lock`; discard that change before committing:
+  ```bash
+  git restore uv.lock
+  ```
+- On your pull request, CI resolves a temporary lock from `pyproject.toml` and runs lint and tests with it. After the merge into `main`, CI regenerates `uv.lock`, runs lint and tests again, and commits the updated lock.
 
 ---
 

@@ -135,5 +135,6 @@ class TestClipSignals:
 ## 6. Verify
 
 Run the `run-quality-checks` skill: at minimum the new test file,
-`./bin/test` and `CI=false ./bin/lint`. If you added a dependency, update
-`pyproject.toml` and run `uv lock`.
+`./bin/test` and `CI=false ./bin/lint`. If you added a dependency, add it
+to `pyproject.toml` only and never commit `uv.lock` (see
+`run-quality-checks`, "Dependency changes").

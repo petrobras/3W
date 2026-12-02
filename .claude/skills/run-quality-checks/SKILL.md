@@ -66,9 +66,15 @@ INCLUDE_NOT_BASIC=True ./bin/nb_test   # also other dataset demos and resources/
 
 ## 4. Dependency changes
 
-If `pyproject.toml` dependencies changed, run `uv lock` and include the
-updated `uv.lock`. CI installs with `uv sync --locked` and fails when the
-lock file is stale.
+Never commit `uv.lock`: only CI generates it, and pull requests that
+modify it are rejected by the `Check uv.lock is not modified` check.
+
+If `pyproject.toml` dependencies changed, install them locally with
+`uv sync --extra dev` (without `--locked`, which would fail on the stale
+lock). That rewrites your local `uv.lock`; run `git restore uv.lock`
+before committing and make sure `git status` does not list it. CI
+resolves a temporary lock from `pyproject.toml` for lint and tests, and
+commits the official lock after the merge into `main`.
 
 ## Reporting
 

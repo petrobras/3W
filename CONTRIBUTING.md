@@ -168,6 +168,7 @@ Here are additional requirements for contributions to be incorporated into this 
 
 * As the forking workflow is used, every PR needs to be generated in a fork. A tutorial about different Git Workflows is available [here](https://www.atlassian.com/git/tutorials/comparing-workflows#centralized-workflow); 
 * PRs will only be accepted if they pass the checks automatically performed by the GitHub Action specified in [tests.yml](.github/workflows/tests.yml), which runs [`bin/lint`](bin/lint). If this check fails, check the generated log, run `./bin/lint` locally to format and fix the files as needed, then generate another PR.
+* PRs must not add, modify or delete `uv.lock`. It is generated only by CI, and the [check-lock.yml](.github/workflows/check-lock.yml) check rejects PRs that change it. To change dependencies, edit only `pyproject.toml` and run `git restore uv.lock` before committing. See [Dependencies and `uv.lock`](3W_TOOLKIT_CONTRIBUTING.md#dependencies-and-uvlock).
 
 # Backlog
 
