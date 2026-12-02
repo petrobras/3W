@@ -44,6 +44,10 @@ jobs:
           echo "changed=true" >> "$GITHUB_OUTPUT"
         fi
 
+     - name: Check version bump is the next release
+       if: steps.version_changed.outputs.changed == 'true'
+       run: python3 ci/version_policy.py publish
+
      - name: Validate package version
        if: steps.version_changed.outputs.changed == 'true'
        run: |
