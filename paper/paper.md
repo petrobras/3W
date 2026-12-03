@@ -54,7 +54,7 @@ The **3W Toolkit** is an open-source tool for time series processing, providing 
 
 <!-- aimed at detecting and classifying events in oil well operations, -->
 
-It has a modular architecture covering data preprocessing, feature extraction, dimensionality reduction, model training, performance evaluation, and graphical outputs. Designed for oil and gas professionals who need efficient tools to explore large production and exploration datasets. The **3W Toolkit** is available as a Python package with documentation and example workflows for integration with existing systems.
+It has a modular architecture covering data preprocessing, feature extraction, dimensionality reduction, model training, performance evaluation, and graphical outputs. Designed primarily for analyzing operational time-series data from oil wells, the **3W Toolkit** provides reusable components for preprocessing, modeling, and evaluating undesirable-event detection methods. The **3W Toolkit** is available as a Python package with documentation and example workflows for integration with existing systems.
 
 It targets early automatic detection and classification of failure events in oil and gas wells and pipelines, as depicted in \autoref{fig:toolkit}. The considered events belong to the public **3W Dataset** [@VazVargas2026;@vargas_2025], developed by Petrobras, a Brazilian oil holding company. The **3W Dataset** is the project reference dataset and is hosted on Figshare [@vargas_2025].
 
@@ -64,7 +64,7 @@ It targets early automatic detection and classification of failure events in oil
 
 Prompt corrective actions help avoiding costly production-well interventions, making timely fault identification essential. Petrobras’s public **3W Dataset** documents fault types from oil-well operations. This pioneering dataset helped transform the oil and gas industry by providing the first public, realistic dataset containing real undesirable oil-well events.
 
-The **3W Toolkit** is part of the **3W** project developed by [Petrobras](https://petrobras.com.br/), the [Signal, Multimedia and Telecommunications Laboratory (SMT)](https://www.smt.ufrj.br/), and [Signal Processing Laboratory (LPS)](https://www.pee.ufrj.br/lps-laboratorio-de-processamento-de-sinais/) at the Federal University of Rio de Janeiro (UFRJ). It provides tools to process and analyze large volumes of oil and gas exploration and production data, including well analysis and fault detection.
+The **3W Toolkit** is part of the **3W** project developed by [Petrobras](https://petrobras.com.br/), the [Signal, Multimedia and Telecommunications Laboratory (SMT)](https://www.smt.ufrj.br/), and [Signal Processing Laboratory (LPS)](https://www.pee.ufrj.br/lps-laboratorio-de-processamento-de-sinais/) at the Federal University of Rio de Janeiro (UFRJ). It provides tools to process and analyze operational time-series data from oil wells, with an emphasis on undesirable-event detection and classification.
 
 The **3W Toolkit** addresses the need for integrated, accessible tools for professionals handling large data volumes. Its modular framework supports multiple data preprocessing techniques, feature extraction methods, classifiers, and performance metrics. It provides a common comparison ground, avoiding incompatible experiments across researchers and companies. It also gives beginners in the [**3W Community**](https://github.com/petrobras/3W/blob/main/community/README.md) a ready-made package for exploring the **3W Dataset**.
 
@@ -81,7 +81,7 @@ Petrobras launched the **3W Community**, an international collaboration of resea
 
 * **Transient-to-steady fault windowing:** Resolves label transitions between normal operation, transient stages and faults, applying causal start-padding (`pad_start`) so sliding-window evaluations remain synchronized across different window sizes.
 
-Rather than competing with general-purpose tools, the **3W Toolkit** connects raw sensor data to standard machine learning paradigms, keeping comparisons within the 3W Community reproducible and aligned with industry standards. There are currently no other specialized Python packages, frameworks, or toolkits built specifically to address the heterogeneous composition and multi-source nature of the **3W Dataset**. Without a unified framework like the **3W Toolkit**, researchers must create isolated ingestion scripts, causing inconsistent handling of real, simulated, and hand-drawn synthetic instances. The **3W Toolkit** therefore consolidates one-off scripts into a reproducible platform.
+Rather than competing with general-purpose tools, the **3W Toolkit** connects raw sensor data to established machine learning workflows, adopting widely accepted software engineering and data science practices. From a software engineering perspective, it provides a modular, configuration-driven architecture and consistent interfaces that integrate with the Python ecosystem, including scikit-learn, pandas, and NumPy. From a data science perspective, it supports validation strategies designed to mitigate data leakage across events and provides evaluation metrics suitable for imbalanced classification problems, such as F1-score, precision, and recall. Together, these practices promote reproducible experiments and consistent comparisons within the 3W Community. There are currently no other specialized Python packages, frameworks, or toolkits built specifically to address the heterogeneous composition and multi-source nature of the **3W Dataset**. Without a unified framework like the **3W Toolkit**, researchers must create isolated ingestion scripts, causing inconsistent handling of real, simulated, and hand-drawn synthetic instances. The **3W Toolkit** therefore consolidates one-off scripts into a reproducible platform.
 
 
 
@@ -160,7 +160,15 @@ allowing academic contributions to be tested against real-world domain constrain
 
 # Conclusions
 
-The **3W Toolkit** is an open-source, modular framework for fault detection and classification in oil well operations. It flexibly integrates preprocessing, feature extraction, modeling, and evaluation for research and practical applications. Its unified pipeline and multiple modeling approaches support reproducible end-to-end machine learning workflows for time-series data. Jupyter notebooks provide step-by-step guidance for its features. Although developed around the **3W Dataset**, the toolkit can be adapted to other datasets.
+The **3W Toolkit** is an open-source, modular framework for fault detection and classification in oil well operations. It flexibly integrates preprocessing, feature extraction, modeling, and evaluation for research and practical applications. Its unified pipeline and multiple modeling approaches support reproducible end-to-end machine learning workflows for time-series data. Jupyter notebooks provide step-by-step guidance for its features. 
+
+Although primarily developed and evaluated using the **3W Dataset**, the **3W Toolkit** provides a modular machine learning framework with reusable components for time-series analysis. These include pipeline orchestration, model training, validation strategies designed to mitigate data leakage, windowing, missing-data handling, predictive models, and evaluation metrics suitable for imbalanced datasets.
+
+However, domain-specific components, such as data loaders configured for the native structure of the 3W Dataset, sensor definitions, domain-specific preprocessing rules, and fault-class semantics, may require adaptation when working with other datasets.
+
+The toolkit does not currently provide native support for exploration-specific data formats, such as seismic surveys or well logs. Nevertheless, its modular architecture provides a foundation for extending its capabilities to other time-series datasets through appropriate data-loading and domain-specific components.
+
+Such adaptations have not yet been experimentally validated in this work.
 
 # AI usage disclosure
 This project used GitHub Copilot and Claude for documentation purposes, and all contributions were carefully reviewed by multiple authors for consistency and accuracy.
