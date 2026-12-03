@@ -127,7 +127,7 @@ quote-style = "double"
 
 [tool.mypy]
 python_version = "3.10"
-mypy_path = "toolkit/"
+mypy_path = "toolkit/:."
 ignore_missing_imports = true
 
 # NumPy >=2.5 stubs use PEP 695 `type` statements; mypy rejects those when

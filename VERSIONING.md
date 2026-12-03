@@ -27,8 +27,11 @@ The 3W Project manages three independent version types:
 The 3W Toolkit uses [Semantic Versioning 2.0.0](https://semver.org). Version numbers take the form:
 
 ```
-MAJOR.MINOR.PATCH[-PRERELEASE][+BUILD]
+MAJOR.MINOR.PATCH
 ```
+
+Only plain `X.Y.Z` releases are allowed: pre-release (`-rc.1`) and build
+metadata (`+abc`) suffixes are not used.
 
 ### What "API" Means in This Document
 
@@ -111,30 +114,11 @@ This ensures the version number reflects the most impactful change and avoids un
 
 ---
 
-### Pre-release and Build Metadata
-
-SemVer allows optional suffixes:
-
-* **Pre-release:** `-alpha`, `-beta`, `-rc.1` (e.g., `2.2.0-alpha`, `2.2.0-rc.1`)
-* **Build metadata:** `+20240226`, `+sha.5114f85` (e.g., `2.2.0+20240226`)
-
-| Format | Use case |
-|--------|----------|
-| `2.2.0-alpha` | Early testing; API may still change. |
-| `2.2.0-beta.1` | Feature-complete; final testing before release. |
-| `2.2.0-rc.1` | Release candidate; intended to match final 2.2.0. |
-| `2.2.0+20240226` | Build metadata; does not affect version precedence. |
-
-Pre-release versions have **lower precedence** than the corresponding release: `2.2.0-alpha` < `2.2.0`.
-
----
-
 ### Version Precedence
 
 When comparing versions:
 
 * `1.0.0` < `2.0.0` < `2.1.0` < `2.1.1`
-* `1.0.0-alpha` < `1.0.0-beta` < `1.0.0-rc.1` < `1.0.0`
 
 ---
 
@@ -145,6 +129,25 @@ When incrementing a higher component, reset lower components to zero:
 * MAJOR bump: `2.1.3` → `3.0.0`
 * MINOR bump: `2.1.3` → `2.2.0`
 * PATCH bump: `2.1.3` → `2.1.4`
+
+---
+
+### Release Rules Checked by CI
+
+A pull request into `main` fails the `version-check` job unless:
+
+* Any change under `toolkit/ThreeWToolkit` comes with a version bump in
+  `pyproject.toml`, in the same pull request.
+* The bump is exactly one step from the version on `main`: the next
+  PATCH, MINOR or MAJOR (from `3.3.0`: `3.3.1`, `3.4.0` or `4.0.0`).
+  Skipping (`3.3.0` → `3.3.2`, `3.0.0` → `5.0.0`) and downgrades are
+  rejected.
+* The version is not changed when nothing under `toolkit/ThreeWToolkit`
+  changed.
+
+Changes elsewhere (dataset, docs, notebooks, CI) need no bump. When the
+version on `main` changes, the publish workflow checks the same rule and
+uploads the release to PyPI.
 
 ---
 

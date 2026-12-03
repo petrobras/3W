@@ -6,7 +6,7 @@ CI="${CI:-true}"
 
 cd "$(dirname "$0")"/..
 
-LINT="toolkit tests"
+LINT="toolkit tests ci"
 EXCLUDE_IPYNB_REGEX='\.ipynb$'
 EXCLUDE_IPYNB_GLOB='*.ipynb'
 

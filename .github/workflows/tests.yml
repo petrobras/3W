@@ -94,3 +94,17 @@ jobs:
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           file: coverage.xml
+
+  version-check:
+    if: github.event_name == 'pull_request' && github.base_ref == 'main'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout pull request merge commit
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 2
+          filter: blob:none
+
+      - name: Check toolkit version bump
+        run: python3 ci/version_policy.py pr --base HEAD^1 --head HEAD
