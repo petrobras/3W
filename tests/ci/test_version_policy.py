@@ -8,6 +8,7 @@ import pytest
 from ci.version_policy import (
     VersionPolicyError,
     check_publish,
+    check_pull_request,
     evaluate_publish,
     evaluate_pull_request,
     is_adjacent_upgrade,
@@ -174,6 +175,8 @@ def _git(repo: Path, *args: str) -> str:
             "user.email=test@example.com",
             "-c",
             "user.name=Test",
+            "-c",
+            "commit.gpgsign=false",
             *args,
         ],
         cwd=repo,
@@ -210,3 +213,88 @@ class TestCheckPublish:
 
         monkeypatch.chdir(repo)
         check_publish(previous_main)
+
+
+def _commit(repo: Path, files: dict[str, str], message: str) -> None:
+    for name, content in files.items():
+        path = repo / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(content, encoding="utf-8")
+    _git(repo, "add", "-A")
+    _git(repo, "commit", "-m", message)
+
+
+class TestCheckPullRequest:
+    """The pr command compares a PR merge commit with its first parent."""
+
+    @pytest.fixture
+    def repo(self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
+        """Return a repo on ``main`` at version 1.0.0 with a toolkit file."""
+        repo = tmp_path / "repo"
+        repo.mkdir()
+        _git(repo, "init", "-b", "main")
+        _commit(
+            repo,
+            {
+                "pyproject.toml": 'version = "1.0.0"\n',
+                "toolkit/ThreeWToolkit/a.py": "a\n",
+            },
+            "base",
+        )
+        monkeypatch.chdir(repo)
+        return repo
+
+    def _release_on_main(self, repo: Path) -> None:
+        _git(repo, "checkout", "-q", "main")
+        _commit(
+            repo,
+            {
+                "pyproject.toml": 'version = "1.0.1"\n',
+                "toolkit/ThreeWToolkit/a.py": "a\nb\n",
+            },
+            "release on main",
+        )
+
+    def _merge_into_main(self, repo: Path, branch: str) -> None:
+        _git(repo, "checkout", "-q", "--detach", "main")
+        _git(repo, "merge", "--no-ff", "--no-edit", branch)
+
+    def test_branch_behind_main_without_toolkit_change_passes(
+        self, repo: Path
+    ) -> None:
+        """Main's own release is not counted as part of the PR."""
+        _git(repo, "checkout", "-q", "-b", "docs")
+        _commit(repo, {"README.md": "docs\n"}, "docs")
+        self._release_on_main(repo)
+        self._merge_into_main(repo, "docs")
+        check_pull_request("HEAD^1", "HEAD")
+
+    def test_toolkit_change_with_next_release_passes(self, repo: Path) -> None:
+        """A toolkit change merged with the next release passes."""
+        _git(repo, "checkout", "-q", "-b", "feature")
+        _commit(
+            repo,
+            {
+                "pyproject.toml": 'version = "1.1.0"\n',
+                "toolkit/ThreeWToolkit/c.py": "c\n",
+            },
+            "feature",
+        )
+        self._merge_into_main(repo, "feature")
+        check_pull_request("HEAD^1", "HEAD")
+
+    def test_same_bump_already_on_main_fails(self, repo: Path) -> None:
+        """A PR whose bump was already used on main needs a new one."""
+        _git(repo, "checkout", "-q", "-b", "feature")
+        _commit(
+            repo,
+            {
+                "pyproject.toml": 'version = "1.0.1"\n',
+                "toolkit/ThreeWToolkit/c.py": "c\n",
+            },
+            "feature",
+        )
+        self._release_on_main(repo)
+        self._merge_into_main(repo, "feature")
+        with pytest.raises(VersionPolicyError, match="require a version bump"):
+            check_pull_request("HEAD^1", "HEAD")

@@ -103,14 +103,8 @@ jobs:
       - name: Checkout pull request merge commit
         uses: actions/checkout@v6
         with:
-          fetch-depth: 1
+          fetch-depth: 2
           filter: blob:none
 
-      - name: Fetch base commit
-        run: git fetch --depth=1 origin ${{ github.event.pull_request.base.sha }}
-
       - name: Check toolkit version bump
-        run: >
-          python3 ci/version_policy.py pr
-          --base ${{ github.event.pull_request.base.sha }}
-          --head ${{ github.sha }}
+        run: python3 ci/version_policy.py pr --base HEAD^1 --head HEAD
