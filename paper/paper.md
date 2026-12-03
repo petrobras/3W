@@ -64,7 +64,7 @@ It targets early automatic detection and classification of failure events in oil
 
 Prompt corrective actions help avoiding costly production-well interventions, making timely fault identification essential. Petrobras’s public **3W Dataset** documents fault types from oil-well operations. This pioneering dataset helped transform the oil and gas industry by providing the first public, realistic dataset containing real undesirable oil-well events.
 
-The **3W Toolkit** is part of the **3W** project developed by [Petrobras](https://petrobras.com.br/), the [Signal, Multimedia and Telecommunications Laboratory (SMT)](https://www.smt.ufrj.br/), and [Signal Processing Laboratory (LPS)](https://www.pee.ufrj.br/lps-laboratorio-de-processamento-de-sinais/) at the Federal University of Rio de Janeiro (UFRJ). It provides tools to process and analyze operational time-series data from oil wells, with an emphasis on undesirable-event detection and classification.
+The **3W Toolkit** is part of the **3W** project developed by [Petrobras](https://petrobras.com.br/), the [Signal, Multimedia and Telecommunications Laboratory (SMT)](https://www.smt.ufrj.br/), and [Signal Processing Laboratory (LPS)](https://www.pee.ufrj.br/lps-laboratorio-de-processamento-de-sinais/) at the Federal University of Rio de Janeiro (UFRJ). It provides tools to process and analyze large volumes of oil and gas exploration and production data, including well analysis and fault detection.
 
 The **3W Toolkit** addresses the need for integrated, accessible tools for professionals handling large data volumes. Its modular framework supports multiple data preprocessing techniques, feature extraction methods, classifiers, and performance metrics. It provides a common comparison ground, avoiding incompatible experiments across researchers and companies. It also gives beginners in the [**3W Community**](https://github.com/petrobras/3W/blob/main/community/README.md) a ready-made package for exploring the **3W Dataset**.
 
@@ -169,6 +169,12 @@ However, domain-specific components, such as data loaders configured for the nat
 The toolkit does not currently provide native support for exploration-specific data formats, such as seismic surveys or well logs. Nevertheless, its modular architecture provides a foundation for extending its capabilities to other time-series datasets through appropriate data-loading and domain-specific components.
 
 Such adaptations have not yet been experimentally validated in this work.
+
+# Acknowledgements
+
+The authors gratefully acknowledge the financial and technical support provided by Petrobras under Cooperation Agreement No. 0050.0129045.24, as well as the contributions of the Signal, Multimedia, and Telecommunications Laboratory (SMT) and the Signal Processing Laboratory (LPS) at the Federal University of Rio de Janeiro (UFRJ).
+
+Petrobras participated in the development of the 3W Toolkit in collaboration with researchers at UFRJ.
 
 # AI usage disclosure
 This project used GitHub Copilot and Claude for documentation purposes, and all contributions were carefully reviewed by multiple authors for consistency and accuracy.
