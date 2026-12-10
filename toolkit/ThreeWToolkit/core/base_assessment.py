@@ -27,6 +27,12 @@ class AssessmentOutput(BaseModel):
     metrics: dict[str, float] | None = Field(
         default=None, description="Computed metrics."
     )
+    fold_metrics: list[dict[str, float]] | None = Field(
+        default=None,
+        description=(
+            "Per-fold metrics on the held-out folds (cross-validation only)."
+        ),
+    )
     training_history: TrainingHistory | None = Field(
         default=None, description="Training history from the trainer."
     )

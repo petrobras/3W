@@ -62,19 +62,6 @@ class TrainingResult(BaseModel):
     model_config = ConfigDict(arbitrary_types_allowed=True)
 
 
-class CrossValidationResult(BaseModel):
-    """
-    Container for cross-validation results.
-    """
-
-    fold_results: list[TrainingResult] = Field(
-        ..., description="List of training results for each fold."
-    )
-    metadata: dict[str, Any] = Field(
-        default_factory=dict, description="Additional metadata about cross-validation."
-    )
-
-
 class PredictionResult(BaseModel):
     """
     Container for prediction results.
@@ -89,6 +76,23 @@ class PredictionResult(BaseModel):
         default_factory=dict, description="Additional metadata about the prediction."
     )
     model_config = ConfigDict(arbitrary_types_allowed=True)
+
+
+class CrossValidationResult(BaseModel):
+    """
+    Container for cross-validation results.
+    """
+
+    fold_results: list[TrainingResult] = Field(
+        ..., description="List of training results for each fold."
+    )
+    fold_predictions: list[PredictionResult | None] = Field(
+        default_factory=list,
+        description="Predictions on the held-out set of each fold.",
+    )
+    metadata: dict[str, Any] = Field(
+        default_factory=dict, description="Additional metadata about cross-validation."
+    )
 
 
 class BaseTrainerConfig(BaseModel, Instantiable):
