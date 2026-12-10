@@ -22,10 +22,24 @@ class TrainingHistory(BaseModel):
     Container for training history.
     """
 
-    train_loss: list[float] = Field(..., description="Training loss values per epoch.")
+    train_loss: list[float] = Field(
+        default_factory=list,
+        description="Training loss values per epoch (loss-based trainers).",
+    )
 
     val_loss: list[float] | None = Field(
         default=None, description="Validation loss values per epoch."
+    )
+    train_score: list[float] | None = Field(
+        default=None,
+        description=(
+            "Training score (e.g. accuracy for scikit-learn classifiers). "
+            "Higher is better; not a loss."
+        ),
+    )
+    val_score: list[float] | None = Field(
+        default=None,
+        description="Validation score (e.g. accuracy). Higher is better.",
     )
 
 
