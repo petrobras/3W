@@ -22,10 +22,24 @@ class TrainingHistory(BaseModel):
     Container for training history.
     """
 
-    train_loss: list[float] = Field(..., description="Training loss values per epoch.")
+    train_loss: list[float] = Field(
+        default_factory=list,
+        description="Training loss values per epoch (loss-based trainers).",
+    )
 
     val_loss: list[float] | None = Field(
         default=None, description="Validation loss values per epoch."
+    )
+    train_score: list[float] | None = Field(
+        default=None,
+        description=(
+            "Training score (e.g. accuracy for scikit-learn classifiers). "
+            "Higher is better; not a loss."
+        ),
+    )
+    val_score: list[float] | None = Field(
+        default=None,
+        description="Validation score (e.g. accuracy). Higher is better.",
     )
 
 
@@ -48,19 +62,6 @@ class TrainingResult(BaseModel):
     model_config = ConfigDict(arbitrary_types_allowed=True)
 
 
-class CrossValidationResult(BaseModel):
-    """
-    Container for cross-validation results.
-    """
-
-    fold_results: list[TrainingResult] = Field(
-        ..., description="List of training results for each fold."
-    )
-    metadata: dict[str, Any] = Field(
-        default_factory=dict, description="Additional metadata about cross-validation."
-    )
-
-
 class PredictionResult(BaseModel):
     """
     Container for prediction results.
@@ -75,6 +76,23 @@ class PredictionResult(BaseModel):
         default_factory=dict, description="Additional metadata about the prediction."
     )
     model_config = ConfigDict(arbitrary_types_allowed=True)
+
+
+class CrossValidationResult(BaseModel):
+    """
+    Container for cross-validation results.
+    """
+
+    fold_results: list[TrainingResult] = Field(
+        ..., description="List of training results for each fold."
+    )
+    fold_predictions: list[PredictionResult | None] = Field(
+        default_factory=list,
+        description="Predictions on the held-out set of each fold.",
+    )
+    metadata: dict[str, Any] = Field(
+        default_factory=dict, description="Additional metadata about cross-validation."
+    )
 
 
 class BaseTrainerConfig(BaseModel, Instantiable):
