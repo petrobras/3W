@@ -166,37 +166,58 @@ class ModelAssessment(BaseAssessment):
             ReportGeneration if self.config.generate_report else None
         )
 
+    @staticmethod
+    def _mean_std(values: list[float]) -> tuple[float, float]:
+        """Return mean and sample std (0.0 when fewer than 2 values)."""
+        arr = np.array(values, dtype=float)
+        std = float(np.std(arr, ddof=1)) if len(arr) > 1 else 0.0
+        return float(np.mean(arr)), std
+
     def _compute_cv_summary(
-        self, training_results: CrossValidationResult
+        self,
+        training_results: CrossValidationResult,
+        fold_metrics: list[dict[str, float]] | None = None,
     ) -> dict[str, float]:
-        """Compute final loss mean/std across folds."""
-        train_final_losses = np.array(
-            [fold.history.train_loss[-1] for fold in training_results.fold_results],
-            dtype=float,
-        )
+        """Compute mean/std across folds of final training values.
 
-        summary = {
-            "num_folds": float(len(training_results.fold_results)),
-            "train_loss_mean": float(np.mean(train_final_losses)),
-            "train_loss_std": float(
-                np.std(train_final_losses, ddof=1)
-                if len(train_final_losses) > 1
-                else 0.0
-            ),
-        }
+        Loss-based histories contribute ``train_loss``/``val_loss``;
+        score-based ones (scikit-learn) contribute ``train_score``/
+        ``val_score``. Per-fold held-out metrics, when available, add
+        ``<metric>_mean`` and ``<metric>_std`` entries.
+        """
+        folds = training_results.fold_results
+        summary: dict[str, float] = {"num_folds": float(len(folds))}
 
-        val_final_losses = [
-            fold.history.val_loss[-1]
-            for fold in training_results.fold_results
-            if fold.history.val_loss is not None and len(fold.history.val_loss) > 0
-        ]
-        if val_final_losses:
-            val_array = np.array(val_final_losses, dtype=float)
-            summary["val_loss_mean"] = float(np.mean(val_array))
-            summary["val_loss_std"] = float(
-                np.std(val_array, ddof=1) if len(val_array) > 1 else 0.0
-            )
+        for name in ("train_loss", "val_loss", "train_score", "val_score"):
+            finals = [
+                getattr(fold.history, name)[-1]
+                for fold in folds
+                if getattr(fold.history, name)
+            ]
+            if finals:
+                mean, std = self._mean_std(finals)
+                summary[f"{name}_mean"] = mean
+                summary[f"{name}_std"] = std
+
+        if fold_metrics:
+            for metric in fold_metrics[0]:
+                mean, std = self._mean_std([fm[metric] for fm in fold_metrics])
+                summary[f"{metric}_mean"] = mean
+                summary[f"{metric}_std"] = std
         return summary
+
+    @staticmethod
+    def _compute_fold_metrics(
+        training_results: CrossValidationResult,
+        metric_fns: dict[str, Callable[[np.ndarray, np.ndarray], float]],
+    ) -> list[dict[str, float]] | None:
+        """Compute metrics on each fold's held-out predictions."""
+        fold_metrics = [
+            {k: float(fn(p.y_true, p.y_pred)) for k, fn in metric_fns.items()}
+            for p in training_results.fold_predictions
+            if p is not None and p.y_true is not None
+        ]
+        return fold_metrics or None
 
     def evaluate(
         self,
@@ -222,16 +243,26 @@ class ModelAssessment(BaseAssessment):
                 raise ValueError("CrossValidationResult has no fold results.")
             model = training_results.fold_results[-1].model
             training_history = None
-            self._cv_summary = self._compute_cv_summary(training_results)
+            fold_metrics = self._compute_fold_metrics(training_results, metric_fns)
+            self._cv_summary = self._compute_cv_summary(
+                training_results, fold_metrics
+            )
         else:
             model = training_results.model
             training_history = training_results.history
+            fold_metrics = None
 
         metrics = None
         if predictions is not None and predictions.y_true is not None:
             metrics = {
                 k: float(fn(predictions.y_true, predictions.y_pred))
                 for k, fn in metric_fns.items()
+            }
+        elif fold_metrics:
+            # No test set: report the mean over held-out folds.
+            metrics = {
+                k: float(np.mean([fm[k] for fm in fold_metrics]))
+                for k in fold_metrics[0]
             }
         elif not isinstance(training_results, CrossValidationResult):
             raise ValueError(
@@ -249,6 +280,7 @@ class ModelAssessment(BaseAssessment):
             predictions=predictions.y_pred if predictions is not None else None,
             true_values=predictions.y_true if predictions is not None else None,
             metrics=metrics,
+            fold_metrics=fold_metrics,
             training_history=training_history,
             experiment_dir=str(experiment_dir),
         )
@@ -291,27 +323,22 @@ class ModelAssessment(BaseAssessment):
             lines.append("")
             lines.append("Cross-Validation Summary:")
             lines.append(f"  Folds: {int(self._cv_summary['num_folds'])}")
-            lines.append(
-                f"  Final train_loss: {self._cv_summary['train_loss_mean']:.4f} ± "
-                f"{self._cv_summary['train_loss_std']:.4f}"
-            )
-            if (
-                "val_loss_mean" in self._cv_summary
-                and "val_loss_std" in self._cv_summary
-            ):
-                lines.append(
-                    f"  Final val_loss: {self._cv_summary['val_loss_mean']:.4f} ± "
-                    f"{self._cv_summary['val_loss_std']:.4f}"
-                )
+            for key in sorted(self._cv_summary):
+                if key.endswith("_mean"):
+                    base = key[: -len("_mean")]
+                    std = self._cv_summary[f"{base}_std"]
+                    lines.append(
+                        f"  Final {base}: {self._cv_summary[key]:.4f} ± {std:.4f}"
+                    )
 
-        if self.results.training_history:
+        history = self.results.training_history
+        if history:
             lines.append("")
             lines.append("Training History:")
-            final_loss = self.results.training_history.train_loss[-1]
-            lines.append(f"  Final train_loss: {final_loss:.4f}")
-            if self.results.training_history.val_loss is not None:
-                final_val = self.results.training_history.val_loss[-1]
-                lines.append(f"  Final val_loss: {final_val:.4f}")
+            for name in ("train_loss", "val_loss", "train_score", "val_score"):
+                values = getattr(history, name)
+                if values:
+                    lines.append(f"  Final {name}: {values[-1]:.4f}")
 
         return "\n".join(lines)
 
@@ -346,7 +373,13 @@ class ModelAssessment(BaseAssessment):
         )
 
         if r.training_history:
-            history_df = pd.DataFrame(r.training_history)
+            history_df = pd.DataFrame(
+                {
+                    k: v
+                    for k, v in r.training_history.model_dump().items()
+                    if v
+                }
+            )
             history_df.to_csv(self.experiment_dir / "training_history.csv", index=False)
 
         logger.info(f"Results exported to {self.experiment_dir}")

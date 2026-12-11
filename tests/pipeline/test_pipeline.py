@@ -362,6 +362,7 @@ class TestCrossValidate:
         assert [c.args for c in train.call_args_list] == folds
         kwargs = cv_result.call_args.kwargs
         assert kwargs["fold_results"] == ["r1", "r2", "r3"]
+        assert len(kwargs["fold_predictions"]) == 3
         assert kwargs["metadata"]["num_folds"] == 3
         assert kwargs["metadata"]["stratify_by"] == ["a"]
         assert kwargs["metadata"]["seed"] == 7
