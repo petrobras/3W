@@ -155,8 +155,9 @@ The 3W Toolkit provides a data visualization module (`DataVisualization`) for gr
 
 
 # Research impact statement
-The **3W Toolkit** bridges industry and academia through collaboration between Petrobras and the Federal University of Rio de Janeiro (UFRJ). Researchers recently used **3W Toolkit** to standardize the 3W Dataset pipeline with automated cleaning, temporal alignment, and class selection for robust loading [@pessoa2026multivariate; @deandrade2026operadores]. Standardized selection, filtering, and loading routines ensure reproducibility and compliance with dataset-maintainer quality criteria. The toolkit  provides an industry-validated sandbox,
-allowing academic contributions to be tested against real-world domain constraints, directly advancing the state of the art in well integrity and flow assurance automation.
+The **3W Toolkit** bridges industry and academia through collaboration between Petrobras and the Federal University of Rio de Janeiro (UFRJ). Researchers recently used **3W Toolkit** to standardize the 3W Dataset pipeline with automated cleaning, temporal alignment, and class selection for robust loading [@pessoa2026multivariate; @deandrade2026operadores]. Standardized selection, filtering, and loading routines ensure reproducibility and compliance with dataset-maintainer quality criteria. The toolkit provides an industry-validated sandbox, allowing academic contributions to be tested against real-world domain constraints, directly advancing the state of the art in well integrity and flow assurance automation.
+
+Beyond the UFRJ development team, the toolkit is also used in community training through the **3W Workshop**, an open multi-institutional event organized by Petrobras and partner universities. At the **5th Workshop on the 3W Project**, researchers from the Federal University of Alagoas (UFAL) delivered the hands-on presentation *"Introduction to Machine Learning using the 3W Toolkit"*, using the package across data loading, preprocessing, feature extraction, modeling, clustering, and evaluation. Together, these publications, educational resources and workshop tutorials demonstrate both research utility and active multi-institutional adoption.
 
 # Conclusions
 
