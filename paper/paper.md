@@ -54,8 +54,6 @@ The **3W Toolkit** is an open-source tool for time series processing, providing 
 
 It has a modular architecture covering data preprocessing, feature extraction, time-series clustering, model training, performance evaluation, and graphical outputs. Designed for oil and gas professionals who need efficient tools to explore large production and exploration datasets. The **3W Toolkit** is available as a Python package with documentation and example workflows for integration with existing systems.
 
-It has a modular architecture covering data preprocessing, feature extraction, dimensionality reduction, model training, performance evaluation, and graphical outputs. Designed primarily for analyzing operational time-series data from oil wells, the **3W Toolkit** provides reusable components for preprocessing, modeling, and evaluating undesirable-event detection methods. The **3W Toolkit** is available as a Python package with documentation and example workflows for integration with existing systems.
-
 It targets early automatic detection and classification of failure events in oil and gas wells and pipelines, as depicted in \autoref{fig:toolkit}. The considered events belong to the public **3W Dataset** [@VazVargas2026;@vargas_2025], developed by Petrobras, a Brazilian oil holding company. The **3W Dataset** is the project reference dataset and is hosted on Figshare [@vargas_2025].
 
 ![3W Toolkit: Open-source tools for time series processing. \label{fig:toolkit}](assets/3Wtoolkit_overview.png)
