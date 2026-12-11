@@ -9,8 +9,8 @@
 [ruff-shield]: https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json
 [semver]: https://semver.org
 [semver-shield]: https://img.shields.io/badge/semver-2.0.1-blue
-[coveralls]: https://coveralls.io/github/rafaelpadilla/3W?branch=dev
-[coveralls-shield]: https://coveralls.io/repos/github/rafaelpadilla/3W/badge.svg?branch=dev
+[coveralls]: https://coveralls.io/github/petrobras/3W?branch=main
+[coveralls-shield]: https://coveralls.io/repos/github/petrobras/3W/badge.svg?branch=main
 
 <h1>
   <img src="https://raw.githubusercontent.com/petrobras/3W/main/images/3w_logo.png" width="45" style="vertical-align: middle; margin-right: 10px;" />
@@ -106,44 +106,32 @@ Our recommended virtual environment manager is [uv](https://docs.astral.sh/uv/).
 
 **Using `uv` (recommended)**
 
-From the project root, synchronize the environment using the exact dependency versions recorded in `uv.lock`:
-
+**Linux / macOS (terminal):**
 ```bash
-uv sync --locked
-```
-
-This command automatically creates the `.venv` virtual environment and installs the project and its locked dependencies.
-
-### Activate the environment
-
-**Linux / macOS:**
-```bash
+uv venv .venv
 source .venv/bin/activate
+uv pip install -e .
 ```
 
-**Windows (Command Prompt):**
+**Windows (cmd):**
 ```console
+uv venv .venv
 .venv\Scripts\activate.bat
+uv pip install -e .
 ```
 
 **Windows (PowerShell):**
 ```powershell
+uv venv .venv
 .venv\Scripts\Activate.ps1
+uv pip install -e .
 ```
 
 **Windows (Bash):**
 ```bash
+uv venv .venv
 source .venv/Scripts/activate
-```
-
-For development, including the optional `dev` dependencies:
-```bash
-uv sync --locked --extra dev
-```
-
-Or include all dependencies (dev, docs, images, notebooks, scikit-extras, torch-extras):
-```bash
-uv sync --locked --all-extras
+uv pip install -e .
 ```
 
 **Using `pip`** 
