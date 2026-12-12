@@ -52,9 +52,7 @@ bibliography: paper.bib
 
 The **3W Toolkit** is an open-source tool for time series processing, providing early undesirable event detection and diagnosis in oil well operations.
 
-<!-- aimed at detecting and classifying events in oil well operations, -->
-
-It has a modular architecture covering data preprocessing, feature extraction, dimensionality reduction, model training, performance evaluation, and graphical outputs. Designed primarily for analyzing operational time-series data from oil wells, the **3W Toolkit** provides reusable components for preprocessing, modeling, and evaluating undesirable-event detection methods. The **3W Toolkit** is available as a Python package with documentation and example workflows for integration with existing systems.
+It has a modular architecture covering data preprocessing, feature extraction, time-series clustering, model training, performance evaluation, and graphical outputs. Designed for oil and gas professionals who need efficient tools to explore large production and exploration datasets. The **3W Toolkit** is available as a Python package with documentation and example workflows for integration with existing systems.
 
 It targets early automatic detection and classification of failure events in oil and gas wells and pipelines, as depicted in \autoref{fig:toolkit}. The considered events belong to the public **3W Dataset** [@VazVargas2026;@vargas_2025], developed by Petrobras, a Brazilian oil holding company. The **3W Dataset** is the project reference dataset and is hosted on Figshare [@vargas_2025].
 
@@ -124,6 +122,9 @@ Reusable components provide signal cleaning, missing value imputation, normaliza
 
 * **Feature extraction for time-series data.**
 Window-based strategies include statistical descriptors, exponentially weighted statistics, and wavelet-based features, which can be combined into richer temporal representations.
+
+* **Time-series clustering.**
+Clustering (DTW-based) of different operational regimes, ranking of unusual well events, and assessment of consistency of well event structures.
 
 * **Visualization and exploratory analysis.**
 Built-in utilities inspect individual signals, compare series, and analyze correlations, helping users understand data before modeling.
