@@ -187,6 +187,6 @@ The authors gratefully acknowledge the financial and technical support provided 
 Petrobras participated in the development of the 3W Toolkit in collaboration with researchers at UFRJ.
 
 # AI usage disclosure
-This project used GitHub Copilot and Claude for documentation purposes, and all contributions were carefully reviewed by multiple authors for consistency and accuracy.
+This project used Cursor 3.0, powered by Composer 2, to generate and add docstrings throughout the codebase. Claude Sonnet 4.6 was used to format text in the demo notebooks and generate prototypes not present in the codebase. All contributions were carefully reviewed by multiple authors for consistency and accuracy. All core design decisions were made by humans. No AI was used in writing this article.
 
 # References
