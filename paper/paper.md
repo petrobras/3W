@@ -91,20 +91,26 @@ Modularity is a cornerstone of the project. Each component operates independentl
 
 The **3W Toolkit** modularity supports updates, while documentation improves accessibility. Its broad functionality encourages adoption by more users. The schema in \autoref{fig:UML} shows the toolkit’s main classes.
 
-The architecture has two abstraction layers: *Core* and *Application*. The *Core* layer defines fundamental abstractions and includes `BaseDataset`, `BasePreprocessing`, `BaseFeatureExtractor`, `BaseModels`, `BaseTrainer`, and `BasePipeline`. These provide consistent interfaces that keep implementations interchangeable. Lightweight containers such as `DatasetOutputs`, `TrainingResult`, `PredictionResult`, and `AssessmentOutput` standardize communication between modules, reduce coupling, and improve result traceability.
+The architecture has two abstraction layers: *Core* and *Application*. The *Core* layer defines fundamental abstractions for dataset handling, preprocessing, feature extraction, modeling, training, and pipeline orchestration. These provide consistent interfaces that keep implementations interchangeable. Lightweight containers such as `DatasetOutputs` standardize communication between modules, reduce coupling, and improve result traceability.
 
-The *Application* layer implements these abstractions. `ParquetDataset` handles structured dataset loading, while `Normalize` and `Windowing` provide preprocessing and feature extraction. Models are divided into deep learning, represented by `TorchModels`, and traditional machine learning, encapsulated by `SklearnModels`. This separation supports heterogeneous modeling through one interface.
+The *Application* layer implements these abstractions through components for dataset loading, preprocessing, feature extraction, and modeling. Deep learning and traditional machine learning models are supported through PyTorch and scikit-learn, respectively. This separation supports heterogeneous modeling through one interface.
+
+Rather than reimplementing existing machine learning algorithms or relying directly on framework-specific interfaces, the toolkit adopts its own abstractions to accommodate domain-specific time-series workflows and facilitate the integration of additional libraries beyond scikit-learn and PyTorch. This approach improves extensibility and promotes code reuse, at the cost of developing and maintaining additional abstraction and adaptation layers.
 
 
 ![Toolkit schema. \label{fig:UML}](assets/diagrama_classes_joss-background.drawio.svg)
-
 
 
 Training uses specialized classes such as `TorchTrainer` and `SklearnTrainer`, both derived from `BaseTrainer`. Separating training logic from models enables reuse across models. Evaluation uses `ModelAssessment`, which produces standardized outputs independent of model type.
 
 `Pipeline` orchestrates dataset loading, preprocessing, feature extraction, training, prediction, and assessment. Encapsulating these steps in one configurable component enables reproducible experiments and simplifies workflows such as cross-validation and performance evaluation.
 
+The clustering module follows a different design approach. Originally introduced through an external contribution, its components retain scikit-learn's estimator conventions, allowing their composition through `sklearn.pipeline.Pipeline`, as demonstrated in Demo 06. This provides interoperability with the scikit-learn ecosystem and allows the use of existing community-developed functionality, at the cost of reduced interface consistency across the toolkit. Nevertheless, the clustering module shares the use of Pydantic-based configuration models with other components.
+
+Pydantic was adopted to standardize configuration classes through typed fields, inheritance, default values, and runtime validation, reducing the need for manually implemented validation logic. For example, clustering configurations enforce numerical bounds and validate relationships between threshold parameters. This approach helps detect invalid configurations before workflow execution. The trade-off is an additional dependency and the need to comply with Pydantic's model declaration and validation conventions. Furthermore, supporting scientific data structures such as pandas DataFrames and Series requires allowing arbitrary types, whose internal consistency must be validated separately.
+
 Finally, configuration-driven components and instantiation patterns make experiments easy to reproduce and modify. This design supports both research and production environments.
+
 
 # Installation and usage
 
