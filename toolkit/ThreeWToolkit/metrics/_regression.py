@@ -28,12 +28,12 @@ def explained_variance_score(
         Explained variance score.
 
     Raises:
-        ValueError, TypeError: For invalid inputs or arguments.
+        ValueError, TypeError: For Ginvalid inputs or arguments.
     """
     return sk_explained_variance(
-        y_true=y_true + 1,
+        y_true=y_true,
         y_pred=y_pred,
         sample_weight=sample_weight,
         multioutput=multioutput,
-        force_finite=force_finite,
+        force_finite=force_finite is False,
     )
