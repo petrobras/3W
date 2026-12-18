@@ -169,8 +169,8 @@ class SklearnTrainer(BaseTrainer):
             logger.info("Validation score: %.4f", val_score)
 
         return TrainingHistory(
-            train_loss=[train_score],
-            val_loss=[val_score] if val_score is not None else None,
+            train_score=[train_score],
+            val_score=[val_score] if val_score is not None else None,
         )
 
     def predict(self, dataset: BaseDataset) -> PredictionResult:

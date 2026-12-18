@@ -1,6 +1,6 @@
 [project]
 name = "ThreeWToolkit"
-version = "3.3.0"
+version = "3.4.1"
 description = "A modular and open-source AI toolkit for time-series processing, aimed at fault detection and classification in oil well operation"
 readme = { file = "toolkit/ThreeWToolkit/README.md", content-type = "text/markdown" }
 license = { text = "Apache-2.0" }
@@ -105,6 +105,9 @@ where = ["toolkit"]
 [tool.setuptools.exclude-package-data]
 "*" = ["dataset/*"] 
 
+[tool.setuptools.package-data]
+ThreeWToolkit = ["reports/html/**/*", "reports/latex/**/*"]
+
 
 [build-system]
 requires = ["setuptools>=61.0", "wheel"]
@@ -127,7 +130,7 @@ quote-style = "double"
 
 [tool.mypy]
 python_version = "3.10"
-mypy_path = "toolkit/"
+mypy_path = "toolkit/:."
 ignore_missing_imports = true
 
 # NumPy >=2.5 stubs use PEP 695 `type` statements; mypy rejects those when

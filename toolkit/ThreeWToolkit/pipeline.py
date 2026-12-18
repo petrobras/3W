@@ -306,16 +306,19 @@ class Pipeline(BasePipeline):
             random_state=random_state,
         )
         training_results = []
+        fold_predictions: list[PredictionResult | None] = []
         for fold_idx, (train_subset, val_subset) in enumerate(
             splitter.split_data(train_dataset)
         ):
             logger.info("Starting fold %d/%d", fold_idx + 1, num_folds)
             result = self.train(train_subset, val_subset)
             training_results.append(result)
+            fold_predictions.append(self.predict(val_subset))
             logger.info("Completed fold %d/%d", fold_idx + 1, num_folds)
         logger.info("Cross-validation completed with %d folds", num_folds)
         return CrossValidationResult(
             fold_results=training_results,
+            fold_predictions=fold_predictions,
             metadata={
                 "num_folds": num_folds,
                 "stratify_by": stratify_by or [],
