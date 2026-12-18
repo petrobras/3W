@@ -31,7 +31,7 @@ def explained_variance_score(
         ValueError, TypeError: For invalid inputs or arguments.
     """
     return sk_explained_variance(
-        y_true=y_true,
+        y_true=y_true + 1,
         y_pred=y_pred,
         sample_weight=sample_weight,
         multioutput=multioutput,
