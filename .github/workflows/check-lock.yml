@@ -31,8 +31,9 @@ jobs:
           HEAD_REF: ${{ github.event.pull_request.head.ref }}
         run: |
           # main is only changed through reviewed PRs and the lock bot
-          # (update-lock.yml), so syncing main back into dev may
-          # carry uv.lock. A fork's branch named main is not exempt.
+          # (update-lock.yml), so a PR that syncs main back into a
+          # working branch (other_improvements, bugs, ...) may carry
+          # uv.lock. A fork's branch named main is not exempt.
           if [ "$HEAD_REPO" = "$REPO" ] && [ "$HEAD_REF" = "main" ]; then
             echo "Pull request from $REPO:main. uv.lock changes allowed."
             exit 0

@@ -30,7 +30,9 @@ jobs:
 
       - name: Skip lint and tests if the PR modifies uv.lock
         # Saves CI time only; check-lock.yml is the enforced check.
-        # main -> dev syncs may carry the bot's lock commits.
+        # PRs that sync main back into a working branch
+        # (other_improvements, bugs, ...) may carry the bot's
+        # lock commits.
         if: >-
           github.event_name == 'pull_request' && !(
           github.event.pull_request.head.repo.full_name == github.repository
