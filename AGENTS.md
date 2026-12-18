@@ -135,7 +135,9 @@ compression) are described in
   `git restore uv.lock`.
 - Versions follow SemVer and are bumped manually by maintainers; see
   [VERSIONING.md](VERSIONING.md). Do not bump versions unless asked.
-- Pull requests target the **`dev`** branch, never `main`. One focused change
+- Pull requests target the working branch for their kind of change
+  (`bugs`, `documentation_improvements`, `other_improvements`, ...; see
+  [CONTRIBUTING.md](CONTRIBUTING.md)), never `main`. One focused change
   per PR, conventional commit messages (`feat(preprocessing): ...`).
 - Do not add generated artifacts (`output/`, `coverage.xml`, executed
   notebook copies, downloaded dataset zips) to the repository.

@@ -885,7 +885,7 @@ def sample_dataset():
 - All tests pass (`./bin/test`)
 - New tests added for new functionality
 - Documentation updated and docstrings complete
-- No merge conflicts with main/dev branch
+- No merge conflicts with the target branch
 - Commit messages follow convention
 - Related issues are linked
 
