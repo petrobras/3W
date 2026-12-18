@@ -38,7 +38,8 @@ the Sphinx tutorials automatically, so it must render cleanly.
 - Write outputs to ignored folders (`output/`, `processed_data/`), never into
   `dataset/`.
 - Do not add dependencies only for a notebook without also adding them to
-  `pyproject.toml` (and running `uv lock`). Self-contained material in
+  `pyproject.toml`. Never commit `uv.lock`: CI generates it (see
+  `run-quality-checks`, "Dependency changes"). Self-contained material in
   `resources/` may ship its own `requirements.txt` instead.
 
 ## 3. Clean before saving
