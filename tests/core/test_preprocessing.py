@@ -85,7 +85,7 @@ class TestBasePreprocessingFit:
         class StatefulPreprocessing(BasePreprocessing):
             def __init__(self, config) -> None:
                 super().__init__(config)
-                self.mean = None
+                self.mean: float | None = None
 
             def fit(self, dataset) -> None:
                 # Compute global mean from dataset
