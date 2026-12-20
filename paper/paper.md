@@ -45,6 +45,10 @@ affiliations:
     name: Universidade Federal do Rio de Janeiro (UFRJ), Brazil
   - index: 2
     name: Petrobras, Brazil
+reviewers:
+  - github: mbsuraj
+    name: Bhanu Suraj Malla
+    orcid: 0009-0000-3593-2455    
 bibliography: paper.bib
 ---
 
