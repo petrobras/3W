@@ -99,7 +99,7 @@ The *Application* layer implements these abstractions through components for dat
 Rather than reimplementing existing machine learning algorithms or relying directly on framework-specific interfaces, the toolkit adopts its own abstractions to accommodate domain-specific time-series workflows and facilitate the integration of additional libraries beyond scikit-learn and PyTorch. This approach improves extensibility and promotes code reuse, at the cost of developing and maintaining additional abstraction and adaptation layers.
 
 
-![Toolkit schema. \label{fig:UML}](assets/diagrama_classes_joss-background.drawio.svg)
+![Toolkit schema. \label{fig:UML}](assets/diagrama_classes_joss-background.drawio.svg){width=100%}
 
 
 Training uses specialized classes such as `TorchTrainer` and `SklearnTrainer`, both derived from `BaseTrainer`. Separating training logic from models enables reuse across models. Evaluation uses `ModelAssessment`, which produces standardized outputs independent of model type.
