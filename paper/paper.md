@@ -14,6 +14,7 @@ authors:
     affiliation: 1
     orcid: 0000-0002-7279-3981
   - name: Rafael Padilla
+    corresponding: true
     affiliation: 2
     orcid: 0000-0001-5961-1613
   - name: Thadeu L. B. Dias
