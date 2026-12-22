@@ -8,43 +8,43 @@ tags:
   - Time series
 authors:
   - name: Ricardo E. V. Vargas
-    affiliation: 2
+    affiliation: 1
     orcid: 0000-0001-6243-4590
   - name: Afrânio J. M. Junior
-    affiliation: 2
+    affiliation: 1
     orcid: 0000-0002-7279-3981
   - name: Rafael Padilla
-    affiliation: 1
+    affiliation: 2
     orcid: 0000-0001-5961-1613
   - name: Thadeu L. B. Dias
-    affiliation: 1
+    affiliation: 2
     orcid: 0000-0003-3371-5291
   - name: Matheus E. Santo
-    affiliation: 1
+    affiliation: 2
     orcid: 0009-0009-5672-815X
   - name: Eduardo H. Banaczewski
-    affiliation: 1
+    affiliation: 2
     orcid: 0009-0007-1185-4115
   - name: Pedro H. B. Lisboa
-    affiliation: 1
+    affiliation: 2
     orcid: 0000-0002-2931-4105
   - name: Gabriel H. B. Lisboa
-    affiliation: 1
+    affiliation: 2
     orcid: 0009-0007-0525-8923
   - name: Luiza H. de A. Leite
-    affiliation: 1
+    affiliation: 2
     orcid: 0009-0009-2426-7280
   - name: Matheus R. Parracho
-    affiliation: 1
+    affiliation: 2
     orcid: 0009-0003-1578-889X
   - name: Bruno C. Martins
-    affiliation: 1
+    affiliation: 2
     orcid: 0009-0006-8199-2006
 affiliations:
   - index: 1
-    name: Universidade Federal do Rio de Janeiro (UFRJ), Brazil
-  - index: 2
     name: Petrobras, Brazil
+  - index: 2
+    name: Universidade Federal do Rio de Janeiro (UFRJ), Brazil
 reviewers:
   - github: mbsuraj
     name: Bhanu Suraj Malla
