@@ -55,30 +55,30 @@ bibliography: paper.bib
 
 # Summary
 
-The **3W Toolkit** is an open-source tool for time series processing, providing early undesirable event detection and diagnosis in oil well operations.
+The 3W Toolkit is an open-source tool for time series processing, providing early undesirable event detection and diagnosis in oil well operations.
 
-It has a modular architecture covering data preprocessing, feature extraction, time-series clustering, model training, performance evaluation, and graphical outputs. Designed primarily for analyzing operational time-series data from oil wells, the 3W Toolkit provides reusable components for preprocessing, modeling, and evaluating undesirable-event detection methods.. The **3W Toolkit** is available as a Python package with documentation and example workflows for integration with existing systems.
+It has a modular architecture covering data preprocessing, feature extraction, time-series clustering, model training, performance evaluation, and graphical outputs. Designed primarily for analyzing operational time-series data from oil wells, the 3W Toolkit provides reusable components for preprocessing, modeling, and evaluating undesirable-event detection methods. The 3W Toolkit is available as a Python package with documentation and example workflows for integration with existing systems.
 
-It targets early automatic detection and classification of failure events in oil and gas wells and pipelines, as depicted in \autoref{fig:toolkit}. The considered events belong to the public **3W Dataset** [@VazVargas2026;@vargas_2025], developed by Petrobras, a Brazilian oil holding company. The **3W Dataset** is the project reference dataset and is hosted on Figshare [@vargas_2025].
+It targets early automatic detection and classification of failure events in oil and gas wells and pipelines, as depicted in \autoref{fig:toolkit}. The considered events belong to the public 3W Dataset [@VazVargas2026;@vargas_2025], developed by Petrobras, a Brazilian oil holding company. The 3W Dataset is the project reference dataset and is hosted on Figshare [@vargas_2025].
 
 ![3W Toolkit: Open-source tools for time series processing. \label{fig:toolkit}](assets/3Wtoolkit_overview.png)
 
 # Statement of need
 
-Prompt corrective actions help avoiding costly production-well interventions, making timely fault identification essential. Petrobras’s public **3W Dataset** documents fault types from oil-well operations. This pioneering dataset helped transform the oil and gas industry by providing the first public, realistic dataset containing real undesirable oil-well events.
+Prompt corrective actions help avoiding costly production-well interventions, making timely fault identification essential. Petrobras’s public 3W Dataset documents fault types from oil-well operations. This pioneering dataset helped transform the oil and gas industry by providing the first public, realistic dataset containing real undesirable oil-well events.
 
-The **3W Toolkit** is part of the **3W** project developed by [Petrobras](https://petrobras.com.br/), the [Signal, Multimedia and Telecommunications Laboratory (SMT)](https://www.smt.ufrj.br/), and [Signal Processing Laboratory (LPS)](https://www.pee.ufrj.br/lps-laboratorio-de-processamento-de-sinais/) at the Federal University of Rio de Janeiro (UFRJ). It provides tools to process and analyze large volumes of oil and gas exploration and production data, including well analysis and fault detection.
+The 3W Toolkit is part of the 3W project developed by [Petrobras](https://petrobras.com.br/), the [Signal, Multimedia and Telecommunications Laboratory (SMT)](https://www.smt.ufrj.br/), and [Signal Processing Laboratory (LPS)](https://www.pee.ufrj.br/lps-laboratorio-de-processamento-de-sinais/) at the Federal University of Rio de Janeiro (UFRJ). It provides tools to process and analyze large volumes of oil and gas exploration and production data, including well analysis and fault detection.
 
-The **3W Toolkit** addresses the need for integrated, accessible tools for professionals handling large data volumes. Its modular framework supports multiple data preprocessing techniques, feature extraction methods, classifiers, and performance metrics. It provides a common comparison ground, avoiding incompatible experiments across researchers and companies. It also gives beginners in the [**3W Community**](https://github.com/petrobras/3W/blob/main/community/README.md) a ready-made package for exploring the **3W Dataset**.
+The 3W Toolkit addresses the need for integrated, accessible tools for professionals handling large data volumes. Its modular framework supports multiple data preprocessing techniques, feature extraction methods, classifiers, and performance metrics. It provides a common comparison ground, avoiding incompatible experiments across researchers and companies. It also gives beginners in the [3W Community](https://github.com/petrobras/3W/blob/main/community/README.md) a ready-made package for exploring the 3W Dataset.
 
 Developed in Python, the toolkit integrates easily with Python-based systems and data analysis workflows. As open-source software, it also supports community collaboration and improvement.
 
-The **3W Toolkit** has evolved across architecture, software design, data structures, and features. Among other improvements, the current version currently processes `.parquet` files for better memory efficiency and faster queries, streamlines large-scale workflows, and includes machine learning features for time-series anomaly detection and event classification. It now uses a modular, object-oriented package with dedicated sub-modules. Unlike the initial standalone scripts and Jupyter Notebooks for parsing raw sensor streams, the current release is a standardized package managed through modern dependency structures (pyproject.toml) and installed via PyPI.
+The 3W Toolkit has evolved across architecture, software design, data structures, and features. Among other improvements, the current version currently processes `.parquet` files for better memory efficiency and faster queries, streamlines large-scale workflows, and includes machine learning features for time-series anomaly detection and event classification. It now uses a modular, object-oriented package with dedicated sub-modules. Unlike the initial standalone scripts and Jupyter Notebooks for parsing raw sensor streams, the current release is a standardized package managed through modern dependency structures (pyproject.toml) and installed via PyPI.
 
 # State of the field
-Petrobras launched the **3W Community**, an international collaboration of researchers, startups, companies, and independent data scientists developing artificial intelligence and machine learning tools for early offshore oil-well event detection. With the widespread adoption of the [**3W Dataset**](https://github.com/petrobras/3W) among research institutions, the **3W Toolkit** was designed to streamline these efforts. 
+Petrobras launched the 3W Community, an international collaboration of researchers, startups, companies, and independent data scientists developing artificial intelligence and machine learning tools for early offshore oil-well event detection. With the widespread adoption of the [3W Dataset](https://github.com/petrobras/3W) among research institutions, the 3W Toolkit was designed to streamline these efforts. 
 
-While time-series toolkits (e.g., `sktime` [@sktime] , `tsfresh` [@tsfresh]) provide foundational algorithms, they lack domain-specific knowledge of oil-well variables, multi-source telemetry differences, and 3W operational constraints. Specifically, the **3W Toolkit** performs tasks that more general purpose packages cannot do: 
+While time-series toolkits (e.g., `sktime` [@sktime] , `tsfresh` [@tsfresh]) provide foundational algorithms, they lack domain-specific knowledge of oil-well variables, multi-source telemetry differences, and 3W operational constraints. Specifically, the 3W Toolkit performs tasks that more general purpose packages cannot do: 
 
 * **Multi-source ingestion:** Automatically fetches and validates the 3W Dataset, parses its taxonomy of `real`, `simulated`, and `drawn` instances.
 
@@ -88,13 +88,13 @@ While time-series toolkits (e.g., `sktime` [@sktime] , `tsfresh` [@tsfresh]) pro
 
 Implementing these capabilities solely as `sktime` [@sktime] or `tsfresh` [@tsfresh] transformers was not pursued because standard `transform(X)` estimator APIs transform X independently of y and expect materialized in-memory arrays. But 3W stream variable-length events *lazily* from Parquet files via a shared `DatasetOutputs` container carrying signals, labels, and metadata together. Also, the preprocessing and windowing steps jointly transform signals and labels while fitting and splitting across event streams to prevent intra-event leakage.
 
-Rather than competing with general-purpose tools, the **3W Toolkit** connects raw sensor data to established machine learning workflows, adopting widely accepted software engineering and data science practices. From a software engineering perspective, it provides a modular, configuration-driven architecture and consistent interfaces that integrate with the Python ecosystem, including scikit-learn, pandas, and NumPy. From a data science perspective, it supports validation strategies designed to mitigate data leakage across events and provides evaluation metrics suitable for imbalanced classification problems, such as F1-score, precision, and recall. Together, these practices promote reproducible experiments and consistent comparisons within the 3W Community. There are currently no other specialized Python packages, frameworks, or toolkits built specifically to address the heterogeneous composition and multi-source nature of the **3W Dataset**. Without a unified framework like the **3W Toolkit**, researchers must create isolated ingestion scripts, causing inconsistent handling of real, simulated, and hand-drawn synthetic instances. The **3W Toolkit** therefore consolidates one-off scripts into a reproducible platform.
+Rather than competing with general-purpose tools, the 3W Toolkit connects raw sensor data to established machine learning workflows, adopting widely accepted software engineering and data science practices. From a software engineering perspective, it provides a modular, configuration-driven architecture and consistent interfaces that integrate with the Python ecosystem, including scikit-learn, pandas, and NumPy. From a data science perspective, it supports validation strategies designed to mitigate data leakage across events and provides evaluation metrics suitable for imbalanced classification problems, such as F1-score, precision, and recall. Together, these practices promote reproducible experiments and consistent comparisons within the 3W Community. There are currently no other specialized Python packages, frameworks, or toolkits built specifically to address the heterogeneous composition and multi-source nature of the 3W Dataset. Without a unified framework like the 3W Toolkit, researchers must create isolated ingestion scripts, causing inconsistent handling of real, simulated, and hand-drawn synthetic instances. The 3W Toolkit therefore consolidates one-off scripts into a reproducible platform.
 
 # Software design 
 
 Modularity is a cornerstone of the project. Each component operates independently and can be used, replaced, or updated without affecting others. This architecture improves flexibility and scalability, enabling customization and expansion. Reusable modules simplify maintenance because issues can be fixed locally. Modules can also be combined into tailored solutions, while new ones can be added without major restructuring.
 
-The **3W Toolkit** modularity supports updates, while documentation improves accessibility. Its broad functionality encourages adoption by more users. The schema in \autoref{fig:UML} shows the toolkit’s main classes.
+The 3W Toolkit modularity supports updates, while documentation improves accessibility. Its broad functionality encourages adoption by more users. The schema in \autoref{fig:UML} shows the toolkit’s main classes.
 
 The architecture has two abstraction layers: *Core* and *Application*. The *Core* layer defines fundamental abstractions for dataset handling, preprocessing, feature extraction, modeling, training, and pipeline orchestration. These provide consistent interfaces that keep implementations interchangeable. Lightweight containers such as `DatasetOutputs` standardize communication between modules, reduce coupling, and improve result traceability.
 
@@ -119,13 +119,13 @@ Finally, configuration-driven components and instantiation patterns make experim
 
 # Installation and usage
 
-The **3W Toolkit** is currently distributed as part of the 3W Project repository. The source code can be obtained from the [3W repository](https://github.com/petrobras/3W), where the toolkit is located in the `toolkit/ThreeWToolkit` directory.
+The 3W Toolkit is currently distributed as part of the 3W Project repository. The source code can be obtained from the [3W repository](https://github.com/petrobras/3W), where the toolkit is located in the `toolkit/ThreeWToolkit` directory.
 It is recommended to install it within an isolated Python environment. The latest stable release of the toolkit can be installed via `pip`. Its full documentation can be found in the [3W Toolkit documentation](https://threewtoolkit.readthedocs.io/en/latest/), which also includes [tutorial notebooks](https://threewtoolkit.readthedocs.io/en/latest/tutorials/index.html) demonstrating its usage.
 
 
 # Features
 
-The **3W Toolkit** provides a modular, extensible framework for time-series fault detection and classification in oil well operations. Its main capabilities include:
+The 3W Toolkit provides a modular, extensible framework for time-series fault detection and classification in oil well operations. Its main capabilities include:
 
 * **Dataset handling and filtering.**
 Utilities load structured datasets (e.g., Parquet) and filter by event type, target classes, and custom file lists, enabling reproducible splits and controlled experiments.
@@ -159,7 +159,7 @@ Configuration-driven components and explicit dataset splitting, preprocessing, a
 
 The 3W Toolkit provides a data visualization module (`DataVisualization`) for graphical temporal-series analysis, helping users explore, interpret, and communicate data patterns.
 
-\autoref{fig:heat} shows a correlation heatmap generated by the **3W Toolkit**, while \autoref{fig:sensor} shows temporal signal plots. These visualizations support sensor comparison and analysis of relationships among measured variables.
+\autoref{fig:heat} shows a correlation heatmap generated by the 3W Toolkit, while \autoref{fig:sensor} shows temporal signal plots. These visualizations support sensor comparison and analysis of relationships among measured variables.
 
 
 ![Correlation heatmap of sensor measurements. \label{fig:heat}](assets/correlation_heatmap.svg){width=85%}
@@ -169,15 +169,15 @@ The 3W Toolkit provides a data visualization module (`DataVisualization`) for gr
 
 
 # Research impact statement
-The **3W Toolkit** bridges industry and academia through collaboration between Petrobras and the Federal University of Rio de Janeiro (UFRJ). Researchers recently used **3W Toolkit** to standardize the 3W Dataset pipeline with automated cleaning, temporal alignment, and class selection for robust loading [@pessoa2026multivariate; @deandrade2026operadores]. Standardized selection, filtering, and loading routines ensure reproducibility and compliance with dataset-maintainer quality criteria. The toolkit provides an industry-validated sandbox, allowing academic contributions to be tested against real-world domain constraints, directly advancing the state of the art in well integrity and flow assurance automation.
+The 3W Toolkit bridges industry and academia through collaboration between Petrobras and the Federal University of Rio de Janeiro (UFRJ). Researchers recently used 3W Toolkit to standardize the 3W Dataset pipeline with automated cleaning, temporal alignment, and class selection for robust loading [@pessoa2026multivariate; @deandrade2026operadores]. Standardized selection, filtering, and loading routines ensure reproducibility and compliance with dataset-maintainer quality criteria. The toolkit provides an industry-validated sandbox, allowing academic contributions to be tested against real-world domain constraints, directly advancing the state of the art in well integrity and flow assurance automation.
 
 Beyond the UFRJ development team, the toolkit is also used in community training through the **3W Workshop**, an open multi-institutional event organized by Petrobras and partner universities. At the **5th Workshop on the 3W Project**, researchers from the Federal University of Alagoas (UFAL) delivered the hands-on presentation *"Introduction to Machine Learning using the 3W Toolkit"*, using the package across data loading, preprocessing, feature extraction, modeling, clustering, and evaluation. Together, these publications, educational resources and workshop tutorials demonstrate both research utility and active multi-institutional adoption.
 
 # Conclusions
 
-The **3W Toolkit** is an open-source, modular framework for fault detection and classification in oil well operations. It flexibly integrates preprocessing, feature extraction, modeling, and evaluation for research and practical applications. Its unified pipeline and multiple modeling approaches support reproducible end-to-end machine learning workflows for time-series data. Jupyter notebooks provide step-by-step guidance for its features. 
+The 3W Toolkit is an open-source, modular framework for fault detection and classification in oil well operations. It flexibly integrates preprocessing, feature extraction, modeling, and evaluation for research and practical applications. Its unified pipeline and multiple modeling approaches support reproducible end-to-end machine learning workflows for time-series data. Jupyter notebooks provide step-by-step guidance for its features. 
 
-Although primarily developed and evaluated using the **3W Dataset**, the **3W Toolkit** provides a modular machine learning framework with reusable components for time-series analysis. These include pipeline orchestration, model training, validation strategies designed to mitigate data leakage, windowing, missing-data handling, predictive models, and evaluation metrics suitable for imbalanced datasets.
+Although primarily developed and evaluated using the 3W Dataset, the 3W Toolkit provides a modular machine learning framework with reusable components for time-series analysis. These include pipeline orchestration, model training, validation strategies designed to mitigate data leakage, windowing, missing-data handling, predictive models, and evaluation metrics suitable for imbalanced datasets.
 
 However, domain-specific components, such as data loaders configured for the native structure of the 3W Dataset, sensor definitions, domain-specific preprocessing rules, and fault-class semantics, may require adaptation when working with other datasets.
 
