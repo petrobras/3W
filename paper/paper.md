@@ -74,7 +74,7 @@ The 3W Toolkit has evolved across architecture, software design, data structures
 # State of the field
 Petrobras launched the 3W Community, an international collaboration of researchers, startups, companies, and independent data scientists developing artificial intelligence and machine learning tools for early offshore oil-well event detection. With the widespread adoption of the [3W Dataset](https://github.com/petrobras/3W) among research institutions, the 3W Toolkit was designed to streamline these efforts. 
 
-While time-series toolkits (e.g., `sktime` [@sktime] , `tsfresh` [@tsfresh]) provide foundational algorithms, they lack domain-specific knowledge of oil-well variables, multi-source telemetry differences, and 3W operational constraints. Specifically, the 3W Toolkit performs tasks that more general purpose packages cannot do: 
+While time-series toolkits such as `sktime` [@sktime] and `tsfresh` [@tsfresh] provide foundational algorithms, they lack domain-specific knowledge of oil-well variables, multi-source telemetry differences, and 3W operational constraints. Specifically, the 3W Toolkit performs tasks that more general purpose packages cannot do: 
 
 * **Multi-source ingestion:** Automatically fetches and validates the 3W Dataset, parses its taxonomy of `real`, `simulated`, and `drawn` instances.
 
