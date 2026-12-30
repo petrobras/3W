@@ -46,7 +46,7 @@ For binary evaluation, NE and NT can be grouped as **normal (N)** and ET and EE 
 
 Users can also assess whether including NE and NT segments from the extended data in training improves generalization for algorithms trained exclusively on normal operation.
 
-Users choose how to split the data for training and testing. To avoid overlap when combining original and extended data, consult [instance_mapping.csv](instance_mapping.csv). The `start` and `end` columns identify the segment of the extended series corresponding to the original instance named in `3w_instance`.
+Users choose how to split the data for training and testing. To avoid overlap when combining original and extended data, consult [extended_3w_instance_mapping.csv](extended_3w_instance_mapping.csv). The `start` and `end` columns identify the segment of the extended series corresponding to the original instance named in `3w_instance`.
 
 # Dynamic data
 
@@ -80,13 +80,13 @@ Each series has one reference in this release. Static references do not count as
 
 # Instance mapping
 
-Each row of [instance_mapping.csv](instance_mapping.csv) links a dynamic filename (`extended_instance`) to an original version 1.0.0 filename (`3w_instance`), both without `.csv`. For simulations, use the event type in the extended filename to locate the original.
+Each row of [extended_3w_instance_mapping.csv](extended_3w_instance_mapping.csv) links a dynamic filename (`extended_instance`) to an original version 1.0.0 filename (`3w_instance`), both without `.csv`. For simulations, use the event type in the extended filename to locate the original.
 
 `start` and `end` are inclusive elapsed minutes in the extended series. They delimit the original record, which may include normal operation. Use `class` to identify event minutes.
 
 Each extended simulation maps to one original instance and may reproduce the original project with corrections. The interval is the overlap after alignment at event onset.
 
-Real intervals round the start down and the end up to whole minutes, capped at the end of the series. Label transfer uses actual time coverage. Where timing was adjusted to align transient onset, the bounds in `instance_mapping.csv` already include that adjustment.
+Real intervals round the start down and the end up to whole minutes, capped at the end of the series. Label transfer uses actual time coverage. Where timing was adjusted to align transient onset, the bounds in `extended_3w_instance_mapping.csv` already include that adjustment.
 
 At each covered minute, the original class in effect sets the initial label (0 → NE, 100 + type → ET, type → EE). Undefined classes preserve local labels. Manual revisions take precedence without changing the association.
 
