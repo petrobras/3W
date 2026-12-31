@@ -10,26 +10,6 @@
 }
 
 
-@article{VARGAS2019,
-title = {A realistic and public dataset with rare undesirable real events in oil wells},
-journal = {Journal of Petroleum Science and Engineering},
-volume = {181},
-pages = {106223},
-year = {2019},
-author = {Ricardo Emanuel Vaz Vargas and Celso José Munaro and Patrick Marques Ciarelli and André Gonçalves Medeiros and Bruno Guberfain do Amaral and Daniel Centurion Barrionuevo and Jean Carlos Dias de Araújo and Jorge Lins Ribeiro and Lucas Pierezan Magalhães}
-}
-
-
-@article{Vargas2022,
-title = {Improving performance of one-class classifiers applied to anomaly detection in oil wells},
-journal = {Journal of Petroleum Science and Engineering},
-volume = {218},
-pages = {110983},
-year = {2022},
-author = {André Paulo Ferreira Machado and Ricardo Emanuel Vaz Vargas and Patrick Marques Ciarelli and Celso Jose Munaro}
-}
-
-
 % vargas 2026
 @article{VazVargas2026,
   author = {Vaz Vargas, Ricardo Emanuel and de Melo Junior, Afrânio José and de Campos Lima, Claudio Benevenuto and de Araújo, Jean Carlos Dias and de Araujo Fernandes, Mateus and Alves Pinto, Rogério Leite and Barbosa, Jader Riso and Munaro, Celso José and Ciarelli, Patrick Marques and Varejão, Flávio Miguel and Barrocas, Felipe Muntzberg and Carneiro, João Neuenschwander Escosteguy and Scramignon, Matheus Lima and Branco, Rodrigo Castello and Siqueira, Tiago Pereira and de Lima Junior, Eduardo Toledo and de Melo Nery Oliveira, Igor and Lopes, Lucas Gouveia Omena and de Gouveia, Lucas Pereira and Peixer, Guilherme Fidelis and Cadena, Jaime Andrés Lozano},
@@ -69,24 +49,6 @@ author = {André Paulo Ferreira Machado and Ricardo Emanuel Vaz Vargas and Patri
 }
 
 
-% paper MAIS wavelet 2024
-@article{MAIS_wavelet_2024,
-    author = {Dias, T. L. B. and Marins, M. A. and Pagliari, C. L. and Barbosa, R. M. E. and de Campos, M. L. R. and Silva, E. A. B. and Netto, S. L.},
-    title = {Development of Oilwell Fault Classifiers Using a Wavelet-Based Multivariable Approach in a Modular Architecture},
-    journal = {SPE Journal},
-    volume = {29},
-    number = {09},
-    pages = {4542-4556},
-    year = {2024},
-    month = {09},
-    abstract = {Fault detection and diagnosis are fundamental problems in the process of abnormal event detection in oil wells. This paper describes an open-source modular system that enables the efficient design of fault detectors and classifiers based on machine learning techniques. Events considered in this work are part of the publicly available 3W database developed by Petrobras, the Brazilian oil holding. Seven fault classes are considered, with distinct dynamics and patterns, as well as several instances of normal operation. We also show the effectiveness of the use of wavelet-based features, which provide multiscale time-frequency analysis, targeting a more realistic event modeling. A few challenges imposed by the 3W data set are addressed by combining both wavelet and statistical features, resulting in more accurate and more robust classifiers, with a 98.6\% balanced accuracy in the multiclass problem, a significant improvement over the 94.2\% previously reported in the literature.},
-    issn = {1086-055X},
-    doi = {10.2118/221463-PA},
-    url = {https://doi.org/10.2118/221463-PA},
-    eprint = {https://onepetro.org/SJ/article-pdf/29/09/4542/3508121/spe-221463-pa.pdf},
-}
-
-
 @article{sktime,
   title   = {sktime: A Unified Interface for Machine Learning with Time Series},
   author  = {L{\"o}ning, Markus and Bagnall, Anthony and Ganesh, Sajaysurya and Kazakov, Viktor and Lines, Jason and Kir{\'a}ly, Franz J.},
@@ -105,4 +67,50 @@ author = {André Paulo Ferreira Machado and Ricardo Emanuel Vaz Vargas and Patri
   issn    = {0925-2312},
   doi     = {10.1016/j.neucom.2018.03.067},
   url     = {https://doi.org/10.1016/j.neucom.2018.03.067}
+}
+
+@article{zeng2023columnar,
+  title   = {An Empirical Evaluation of Columnar Storage Formats},
+  author  = {Zeng, Xinyu and Hui, Yulong and Shen, Jiahong and Pavlo, Andrew and McKinney, Wes and Zhang, Huanchen},
+  journal = {Proceedings of the VLDB Endowment},
+  volume  = {17},
+  number  = {2},
+  pages   = {148--161},
+  year    = {2023},
+  issn    = {2150-8097},
+  doi     = {10.14778/3626292.3626298},
+  url     = {https://doi.org/10.14778/3626292.3626298}
+}
+
+@article{scikit-learn,
+  title   = {Scikit-learn: Machine Learning in {Python}},
+  author  = {Pedregosa, Fabian and Varoquaux, Ga{\"e}l and Gramfort, Alexandre and Michel, Vincent and Thirion, Bertrand and Grisel, Olivier and Blondel, Mathieu and Prettenhofer, Peter and Weiss, Ron and Dubourg, Vincent and Vanderplas, Jake and Passos, Alexandre and Cournapeau, David and Brucher, Matthieu and Perrot, Matthieu and Duchesnay, {\'E}douard},
+  journal = {Journal of Machine Learning Research},
+  volume  = {12},
+  number  = {85},
+  pages   = {2825--2830},
+  year    = {2011},
+  url     = {https://jmlr.org/papers/v12/pedregosa11a.html}
+}
+
+@inproceedings{pandas,
+  title     = {Data Structures for Statistical Computing in {Python}},
+  author    = {McKinney, Wes},
+  booktitle = {Proceedings of the 9th Python in Science Conference},
+  pages     = {56--61},
+  year      = {2010},
+  doi       = {10.25080/Majora-92bf1922-00a},
+  url       = {https://doi.org/10.25080/Majora-92bf1922-00a}
+}
+
+@article{numpy,
+  title   = {Array programming with {NumPy}},
+  author  = {Harris, Charles R. and Millman, K. Jarrod and van der Walt, St{\'e}fan J. and Gommers, Ralf and Virtanen, Pauli and Cournapeau, David and Wieser, Eric and Taylor, Julian and Berg, Sebastian and Smith, Nathaniel J. and Kern, Robert and Picus, Matti and Hoyer, Stephan and van Kerkwijk, Marten H. and Brett, Matthew and Haldane, Allan and del R{\'\i}o, Jaime Fern{\'a}ndez and Wiebe, Mark and Peterson, Pearu and G{\'e}rard-Marchant, Pierre and Sheppard, Kevin and Reddy, Tyler and Weckesser, Warren and Abbasi, Hameer and Gohlke, Christoph and Oliphant, Travis E.},
+  journal = {Nature},
+  volume  = {585},
+  number  = {7825},
+  pages   = {357--362},
+  year    = {2020},
+  doi     = {10.1038/s41586-020-2649-2},
+  url     = {https://doi.org/10.1038/s41586-020-2649-2}
 }
